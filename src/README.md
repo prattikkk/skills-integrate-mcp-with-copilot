@@ -5,7 +5,22 @@ A super simple FastAPI application that allows students to view and sign up for 
 ## Features
 
 - View all available extracurricular activities
-- Sign up for activities
+- Teacher-only student signup and unregister actions
+- Public view of activities and registered participants
+
+## Teacher Access
+
+Teacher credentials are stored locally in `src/teachers.json` as salted,
+PBKDF2 password hashes. This file is ignored by Git and is not included in the
+repository. From the repository root, create or update a teacher account with:
+
+```
+python -m src.create_teacher <username>
+```
+
+The command prompts for a password and confirmation. Use HTTPS when exposing
+the application beyond localhost because teacher credentials authenticate
+requests using HTTP Basic authentication.
 
 ## Getting Started
 
@@ -18,7 +33,7 @@ A super simple FastAPI application that allows students to view and sign up for 
 2. Run the application:
 
    ```
-   python app.py
+   uvicorn src.app:app --reload
    ```
 
 3. Open your browser and go to:
@@ -30,7 +45,9 @@ A super simple FastAPI application that allows students to view and sign up for 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| GET    | `/teacher/me`                                                     | Verify teacher credentials                                          |
+| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Teacher-only student signup                                         |
+| DELETE | `/activities/{activity_name}/unregister?email=student@mergington.edu` | Teacher-only student unregister                                  |
 
 ## Data Model
 
